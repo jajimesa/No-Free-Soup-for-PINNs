@@ -63,3 +63,4 @@ Claude outputs/
 # Only READMEs are tracked.
 *.md
 !README.md
+!VENDORED_CHANGES.md
