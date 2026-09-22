@@ -1,0 +1,20 @@
+\begin{table}
+\centering
+\begin{tabular}{lrrcccrc}
+\toprule
+Subset & Cfg. & Ingr. & $\tau$ & 95\% CI & $p$ & Median $\tau$ [IQR] & $p<0.05$ \\
+\midrule
+All & 108 & 864 & $0.540$ & $[0.476,\, 0.598]$ & $<10^{-10}$ & $0.571$ $[0.357,\, 0.786]$ & 53/108 \\
+\midrule
+\multicolumn{8}{l}{\emph{By training regime}} \\
+\texttt{independent} & 36 & 288 & $0.472$ & $[0.353,\, 0.581]$ & $<10^{-10}$ & $0.571$ $[0.214,\, 0.714]$ & 13/36 \\
+\texttt{early} & 36 & 288 & $0.536$ & $[0.435,\, 0.631]$ & $<10^{-10}$ & $0.643$ $[0.339,\, 0.732]$ & 19/36 \\
+\texttt{late} & 36 & 288 & $0.611$ & $[0.508,\, 0.706]$ & $<10^{-10}$ & $0.679$ $[0.482,\, 0.804]$ & 21/36 \\
+\midrule
+\multicolumn{8}{l}{\emph{By constraint}} \\
+\texttt{soft-constrained} & 54 & 432 & $0.607$ & $[0.517,\, 0.689]$ & $<10^{-10}$ & $0.643$ $[0.500,\, 0.857]$ & 31/54 \\
+\texttt{hard-constrained} & 54 & 432 & $0.472$ & $[0.390,\, 0.549]$ & $<10^{-10}$ & $0.571$ $[0.232,\, 0.714]$ & 22/54 \\
+\bottomrule
+\end{tabular}
+\label{tab:score_fidelity}
+\end{table}

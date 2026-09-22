@@ -1,0 +1,21 @@
+\begin{table}
+\centering
+\begin{tabular}{llcccccc}
+\toprule
+ &  & \multicolumn{2}{c}{Identity (exact)} & \multicolumn{2}{c}{Identity (barrier proxy)} & \multicolumn{2}{c}{Median units fixed} \\
+\cmidrule(lr){3-4} \cmidrule(lr){5-6} \cmidrule(lr){7-8}
+Regime & Matching & Git & Sign & Git & Sign & Git & Sign \\
+\midrule
+\multirow{2}{*}{\texttt{independent}} & \texttt{weight} & $0.0$\% & $0.0$\% & $0.0$\% & $0.0$\% & $0.053$ & $0.031$ \\
+ & \texttt{activation} & $0.0$\% & $0.0$\% & $0.0$\% & $0.0$\% & $0.007$ & $0.007$ \\
+\cmidrule{1-8}
+\multirow{2}{*}{\texttt{early}} & \texttt{weight} & $99.2$\% & $99.2$\% & $100.0$\% & $100.0$\% & $1.000$ & $1.000$ \\
+ & \texttt{activation} & $30.8$\% & $22.4$\% & $33.3$\% & $30.6$\% & $0.974$ & $0.941$ \\
+\cmidrule{1-8}
+\multirow{2}{*}{\texttt{late}} & \texttt{weight} & $99.6$\% & $99.6$\% & $100.0$\% & $100.0$\% & $1.000$ & $1.000$ \\
+ & \texttt{activation} & $43.5$\% & $38.3$\% & $50.0$\% & $50.0$\% & $0.992$ & $0.979$ \\
+\bottomrule
+\end{tabular}
+\caption{Each exact cell pools 36 configurations $\times$ 2 ranking criteria $\times$ 7 non-anchor seeds $=$ 504 recovered transformations. Each barrier-proxy cell covers the 36 anchor pairs, one per configuration.}
+\label{tab:alignment_identity}
+\end{table}

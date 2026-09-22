@@ -1,0 +1,21 @@
+\begin{table}
+\centering
+\begin{tabular}{llcrrrrr}
+\toprule
+ &  & \multicolumn{1}{c}{Per transform} & \multicolumn{5}{c}{Per anchor pair} \\
+\cmidrule(lr){3-3} \cmidrule(lr){4-8}
+Regime & Matching & Median sign flips & Pairs & Sign wins & Median gain (dec.) & Exact ties & Excluded \\
+\midrule
+\multirow{2}{*}{\texttt{independent}} & \texttt{weight} & $0.496$ & 36 & $75.0$\% & $0.142$ & 0 & 0 \\
+ & \texttt{activation} & $0.499$ & 36 & $63.9$\% & $0.058$ & 0 & 0 \\
+\cmidrule{1-8}
+\multirow{2}{*}{\texttt{early}} & \texttt{weight} & $0.000$ & 35 & $0.0$\% & $0.000$ & 35 & 1 \\
+ & \texttt{activation} & $0.026$ & 35 & $20.0$\% & $0.000$ & 11 & 1 \\
+\cmidrule{1-8}
+\multirow{2}{*}{\texttt{late}} & \texttt{weight} & $0.000$ & 33 & $0.0$\% & $0.000$ & 33 & 3 \\
+ & \texttt{activation} & $0.008$ & 33 & $12.1$\% & $0.000$ & 15 & 3 \\
+\bottomrule
+\end{tabular}
+\caption{Median sign flips is computed over the 504 recovered transformations of the cell. The remaining columns are per anchor pair: one per configuration, 36 per regime, minus the pairs excluded because $B \leq 0$ under either method, where the log ratio is undefined.}
+\label{tab:alignment_identity_sign_vs_git}
+\end{table}

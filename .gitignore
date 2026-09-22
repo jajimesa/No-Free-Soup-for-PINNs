@@ -1,0 +1,65 @@
+# Byte-compiled / optimized files
+__pycache__/
+*.py[cod]
+*$py.class
+
+# Virtual environments
+.venv/
+venv/
+env/
+
+# Distribution / packaging
+build/
+dist/
+*.egg-info/
+.eggs/
+
+# Testing / coverage / caches
+.pytest_cache/
+.mypy_cache/
+.ruff_cache/
+.coverage
+htmlcov/
+
+# IDE / OS
+.idea/
+.vscode/
+*.swp
+.DS_Store
+Thumbs.db
+
+# Logs
+*.log
+
+# Output trees
+outputs/*
+!outputs/ingredients
+!outputs/soups
+outputs/ingredients/*
+!outputs/ingredients/ranking.csv
+!outputs/ingredients/ingredients.csv
+!outputs/ingredients/quality.csv
+outputs/soups/*
+!outputs/soups/soups.csv
+!outputs/soups/greedy_history.csv
+!outputs/results
+outputs/results/*
+!outputs/results/data
+outputs/results/data/*
+!outputs/results/data/*.csv
+!outputs/results/tables
+outputs/results/tables/*
+!outputs/results/tables/*.tex
+
+# Point grids
+grids/
+
+# Claude Code
+.claude/
+
+# Private working notes
+Claude outputs/
+
+# Only READMEs are tracked.
+*.md
+!README.md
