@@ -16,7 +16,7 @@ tests.py       42 checks                  (~465 lines)
 | object | storage | matrix |
 |---|---|---|
 | $\pi$ | `pi[j] = pi(j)`, 0-indexed | $P_{ij}=\delta_{i,\pi(j)}$, that is $Pe_j=e_{\pi(j)}$ |
-| $\xi=(\epsilon_1,\dots,\epsilon_d)$ | `eps[i]` | $S=\operatorname{diag}(\epsilon_1,\dots,\epsilon_d)$ |
+| $\xi=(\epsilon_1,\dots,\epsilon_d)$ | `eps[i]` | $S=\mathrm{diag}(\epsilon_1,\dots,\epsilon_d)$ |
 | $g=(\xi,\pi)\in G_d$ | `SignedPerm(pi, eps)` | $Q=SP$, with $Q_{ij}=\epsilon_i\delta_{i,\pi(j)}$ |
 | $\theta$ | `Params(W, b)`, `W[l]` of shape $(d_\ell,d_{\ell-1})$ | — |
 | $g\in\Gamma=\prod_\ell G_{d_\ell}$ | list of `L` `SignedPerm` | `q_matrices` gives $[Q_0,\dots,Q_{L+1}]$ |
