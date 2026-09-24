@@ -283,8 +283,8 @@ if __name__ == "__main__":
     MATH_FONTSET = "cm"
     AXES_LINEWIDTH = 0.8
 
-    X_LABEL = r"Interpolation, $\alpha$ $\left(\theta = \alpha\,\theta_i + (1-\alpha)\theta_j\right)$"
-    Y_LABEL = r"$\log_{10}\!\left(\frac{e_{L^2}(u_{\theta(\alpha)})}{\max(e_{L^2}(u_{\theta_i}),e_{L^2}(u_{\theta_j}))}\right)$"
+    X_LABEL = r"Interpolation, $\alpha$ $\left(\boldsymbol{\theta} = \alpha\,\boldsymbol{\theta}_i + (1-\alpha)\boldsymbol{\theta}_j\right)$"
+    Y_LABEL = r"$\log_{10}\!\left(\frac{e_{L^2}(\boldsymbol{\theta}(\alpha))}{\max(e_{L^2}(\boldsymbol{\theta}_i),e_{L^2}(\boldsymbol{\theta}_j))}\right)$"
 
     SERIES_COLOR = {"naive": "#666666", "weight": "#cc79a7", "activation": "#d55e00"}
     SERIES_LABEL = {"naive": "pre-alignment", "weight": "WM", "activation": "AM"}

@@ -194,7 +194,7 @@ if __name__ == "__main__":
     MATH_FONTSET = "cm"
     AXES_LINEWIDTH = 0.8
 
-    X_LABEL = r"$\log_{10}\!\left(B(\theta_i,\theta_j) / \mathrm{mean}(\mathcal{L}(\theta_i),\mathcal{L}(\theta_j))\right)$"
+    X_LABEL = r"$\log_{10}\!\left(1 + B(\boldsymbol{\theta}_i,\boldsymbol{\theta}_j)\;/\;\max\left(\mathcal{L}(\boldsymbol{\theta}_i),\mathcal{L}(\boldsymbol{\theta}_j)\right)\right)$"
     Y_SCORE_LABEL = r"$y(u) = \log_{10}(e_{L^2}(u) / e_{L^2}(u_{\mathrm{best}}))$"
 
     LINEARITY_COLOR = {"linear": "#E69F00", "nonlinear": "#009E73"}  # colourblind-safe (Okabe-Ito)

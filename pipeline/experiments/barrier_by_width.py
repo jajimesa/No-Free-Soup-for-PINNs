@@ -123,8 +123,8 @@ if __name__ == "__main__":
 
     Y_LABEL = "hidden width"
     X_LABEL = {
-        "score": r"$\log_{10}\!\left(\sup_\alpha\,\mathrm{Score}(\theta(\alpha))\;/\;\max\left(\mathrm{Score}(\theta_i),\mathrm{Score}(\theta_j)\right)\right)$",
-        "l2": r"$\log_{10}\!\left(\sup_\alpha\, e_{L^2}(u_{\theta(\alpha)})\;/\;\max\left(e_{L^2}(u_{\theta_i}),e_{L^2}(u_{\theta_j})\right)\right)$",
+        "score": r"$\log_{10}\!\left(1 + B(\boldsymbol{\theta}_i,\boldsymbol{\theta}_j)\;/\;\max\left(\mathcal{L}(\boldsymbol{\theta}_i),\mathcal{L}(\boldsymbol{\theta}_j)\right)\right)$",
+        "l2": r"$\log_{10}\!\left(1 + B'(\boldsymbol{\theta}_i,\boldsymbol{\theta}_j)\;/\;\max\left(e_{L^2}(\boldsymbol{\theta}_i),e_{L^2}(\boldsymbol{\theta}_j)\right)\right)$",
     }
     PANEL_TITLE = {"score": "physics score", "l2": "relative $L^2$ error"}
 

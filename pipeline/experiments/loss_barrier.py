@@ -163,8 +163,8 @@ FONT_SANS = ["Helvetica", "Arial", "Nimbus Sans", "Liberation Sans", "DejaVu San
 MATH_FONTSET = "cm"
 AXES_LINEWIDTH = 0.8
 
-X_LABEL = r"Interpolation, $\alpha$ $\left(\theta = \alpha\,\theta_i + (1-\alpha)\theta_j\right)$"
-Y_LABEL = r"$\log_{10}\!\left(\frac{\mathrm{Score}(\theta)}{\max(\mathrm{Score}(\theta_i),\mathrm{Score}(\theta_j))}\right)$"
+X_LABEL = r"Interpolation, $\alpha$ $\left(\boldsymbol{\theta} = \alpha\,\boldsymbol{\theta}_i + (1-\alpha)\boldsymbol{\theta}_j\right)$"
+Y_LABEL = r"$\log_{10}\!\left(\frac{\mathcal{L}(\boldsymbol{\theta})}{\max(\mathcal{L}(\boldsymbol{\theta}_i),\mathcal{L}(\boldsymbol{\theta}_j))}\right)$"
 
 # Teal/orange (Okabe-Ito inspired), unrelated to the red/blue ramp used by the other figures;
 # the best-case envelope takes Okabe-Ito blue so it reads as a different kind of object.

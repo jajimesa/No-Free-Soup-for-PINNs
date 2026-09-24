@@ -210,7 +210,7 @@ if __name__ == "__main__":
     AXES_LINEWIDTH = 0.8
 
     SEGMENT_COLOR = {"l_pde": "#17becf", "l_bc": "#bcbd22", "l_ic": "#e377c2"}
-    TERM_LABEL = {"l_pde": "$\mathcal{L}_f$", "l_bc": "$\mathcal{L}_b$", "l_ic": "$\mathcal{L}_0$"}
+    TERM_LABEL = {"l_pde": r"$\mathcal{L}_{\mathrm{PDE}}$", "l_bc": r"$\mathcal{L}_{\mathrm{BC}}$", "l_ic": r"$\mathcal{L}_{\mathrm{IC}}$"}
 
     INGREDIENT_LABEL = r"$\boldsymbol{\theta}_{\mathrm{best}}$"
     SOUP_LABEL = r"$\bar{\boldsymbol{\theta}}$"
@@ -218,7 +218,7 @@ if __name__ == "__main__":
     THETA_LEGEND_COLOR = "0.35"         # shape/texture legend handles are grey, per house style
     ROW_LABEL_X = -0.08                 # axes-fraction: regime name, spans both bars of its row
 
-    X_SHARE_LABEL = r"$\mathcal{L}_\mu(\boldsymbol{\theta})/\mathrm{Score}(\boldsymbol{\theta})$"
+    X_SHARE_LABEL = r"$\mathcal{L}_\mu(\boldsymbol{\theta})/\mathcal{L}(\boldsymbol{\theta})$"
     Y_BLOWUP_LABEL = r"$\log_{10}(\mathcal{L}_\mu(\bar{\boldsymbol{\theta}}) / \mathcal{L}_\mu(\boldsymbol{\theta}_{\mathrm{best}}))$"
 
     ANNOTATION_SHARE_THRESHOLD = 0.10   # segments narrower than this aren't annotated

@@ -27,5 +27,7 @@ ALIGNMENT_IDENTITY_SUMMARY = "alignment_identity_summary"
 ALIGNMENT_IDENTITY_SIGN_VS_GIT = "alignment_identity_sign_vs_git"
 SCORE_FIDELITY = "score_fidelity"
 SCORE_FIDELITY_SUMMARY = "score_fidelity_summary"
+SOUP_BY_METHOD = "soup_by_method"
+SOUP_BY_METHOD_SUMMARY = "soup_by_method_summary"
 
 QUALITY = "quality"

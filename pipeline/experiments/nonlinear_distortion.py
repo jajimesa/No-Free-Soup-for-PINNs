@@ -322,7 +322,7 @@ if __name__ == "__main__":
 
     X_LABEL = "number of ingredients, $k$"
     Y_DISTORTION_LABEL = r"$\log_{10}\!\left(\|\Delta_{\mathrm{NL}}\|_{L^2} / \|u^{\star}\|_{L^2}\right)$"
-    Y_SHARE_LABEL = r"$\|\Delta_{\mathrm{NL}}\|_{L^2} / \|u_{\mathrm{soup}} - u^{\star}\|_{L^2}$"
+    Y_SHARE_LABEL = r"$\|\Delta_{\mathrm{NL}}\|_{L^2} / \|u(\cdot\,;\bar{\boldsymbol{\theta}}) - u^{\star}\|_{L^2}$"
 
     LINEARITY_COLOR = {"linear": "#E69F00", "nonlinear": "#009E73"}  # colourblind-safe (Okabe-Ito)
 

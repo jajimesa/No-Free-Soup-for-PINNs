@@ -9,7 +9,7 @@ export DDE_BACKEND="pytorch"
 
 PY="${PYTHON:-python}"
 
-ALL_SCRIPTS=(best_average_vs_best_model best_average_vs_best_model_per_k greedy_survival_curves loss_barrier interpolation_error soup_vs_barrier loss_term_decomposition selection_noise nonlinear_distortion soup_ensemble_tradeoff barrier_by_architecture alignment_identity soup_examples score_fidelity generate_score_fidelity_table generate_quality_table generate_alignment_identity_table)
+ALL_SCRIPTS=(best_average_vs_best_model best_average_vs_best_model_per_k greedy_survival_curves loss_barrier interpolation_error soup_vs_barrier loss_term_decomposition selection_noise nonlinear_distortion soup_ensemble_tradeoff barrier_by_width alignment_identity soup_examples score_fidelity generate_score_fidelity_table generate_quality_table generate_alignment_identity_table soup_by_method generate_soup_by_method_table)
 
 SCRIPTS_CSV=""
 
@@ -17,17 +17,19 @@ usage() {
     cat <<'USAGE'
 Usage: run_experiments.sh [--script S[,S...]]
 
-  --script   best_average_vs_best_model,             (default: all seventeen)
+  --script   best_average_vs_best_model,             (default: all nineteen)
              best_average_vs_best_model_per_k,
              greedy_survival_curves, loss_barrier,
              interpolation_error, soup_vs_barrier,
              loss_term_decomposition, selection_noise,
              nonlinear_distortion, soup_ensemble_tradeoff,
-             barrier_by_architecture, alignment_identity,
+             barrier_by_width, alignment_identity,
              score_fidelity,
              generate_score_fidelity_table,
              generate_quality_table,
-             generate_alignment_identity_table
+             generate_alignment_identity_table,
+             soup_by_method,
+             generate_soup_by_method_table
 
 Each flag accepts a single value or a comma-separated list; repeating a
 flag accumulates values.
