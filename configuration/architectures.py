@@ -7,33 +7,6 @@ from equations import (
     SchrodingerNL, SchrodingerNLHC,
 )
 
-""" OLD ARCHITECTURES
-A1 = [2] + [64]  * 2 + [1]  # Shallow
-A2 = [2] + [64]  * 4 + [1]  # Standard
-A3 = [2] + [64]  * 8 + [1]  # Deep
-A4 = [2] + [256] * 8 + [1]  # Overparametrised
-
-B1 = [2] + [64]  * 2 + [2]  # Shallow    (dual output, e.g. Schrödinger)
-B2 = [2] + [64]  * 4 + [2]  # Standard
-B3 = [2] + [64]  * 8 + [2]  # Deep
-B4 = [2] + [256] * 8 + [2]  # Overparametrised
-
-C1 = [3] + [64]  * 2 + [2]  # Shallow    (dual output + Fourier features, Schrödinger HC)
-C2 = [3] + [64]  * 4 + [2]  # Standard
-C3 = [3] + [64]  * 8 + [2]  # Deep
-C4 = [3] + [256] * 8 + [2]  # Overparametrised
-
-D1 = [17] + [64]  * 2 + [1]  # Shallow   (single output + explicit Fourier harmonics, Convection HC)
-D2 = [17] + [64]  * 4 + [1]  # Standard
-D3 = [17] + [64]  * 8 + [1]  # Deep
-D4 = [17] + [256] * 8 + [1]  # Overparametrised
-
-E1 = [16] + [64]  * 2 + [1]  # Shallow   (single output + 2D Fourier harmonics per axis, Helmholtz HC)
-E2 = [16] + [64]  * 4 + [1]  # Standard
-E3 = [16] + [64]  * 8 + [1]  # Deep
-E4 = [16] + [256] * 8 + [1]  # Overparametrised
-"""
-
 A1 = [2] + [64]  * 4 + [1]  # Narrow
 A2 = [2] + [128] * 4 + [1]  # Standard
 A3 = [2] + [256] * 4 + [1]  # Wide
@@ -84,9 +57,6 @@ ARCHITECTURES = {
 
 # Every PROBLEM_ARCHS entry lists its four architectures in this order, so a size
 # name indexes into whichever family the problem uses.
-""" OLD ARCHITECTURES
-ARCH_SIZES = ("shallow", "standard", "deep", "overparametrised")
-"""
 ARCH_SIZES = ("narrow", "standard", "wide", "overparametrised")
 
 SINGLE_OUTPUT_ARCHS           = ["A1", "A2", "A3", "A4"]
