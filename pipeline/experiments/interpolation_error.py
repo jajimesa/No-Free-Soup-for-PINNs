@@ -21,7 +21,7 @@ from utilities.plot import build_plot_title
 from configuration import file_names as fnames
 from configuration import regimes
 from configuration.architectures import ARCHITECTURES, PROBLEMS
-from configuration.experiments import INTERPOLATION_ERROR, APPENDIX_SUFFIX, DEGENERATE_PROBLEMS
+from configuration.experiments import INTERPOLATION_ERROR, APPENDIX_SUFFIX
 from configuration.hyperparameters import (
     ACTIVATION, INITIALISER,
     NUM_PDE_TRAINING, NUM_BC_TRAINING, NUM_IC_TRAINING, NUM_TEST, SAMPLING_DISTRIBUTION,
@@ -228,9 +228,6 @@ if __name__ == "__main__":
     envelope_rows = []
     for training_regime in curves["training_regime"].unique():
         regime_curves = curves[curves["training_regime"] == training_regime].copy()
-        candidates = regime_curves[~regime_curves["problem"].isin(DEGENERATE_PROBLEMS)]
-        if not candidates.empty:
-            regime_curves = candidates.copy()
         regime_curves["relative_peak"] = [
             float(np.max(row["l2_errors"]) / max(row["l2_i"], row["l2_j"]))
             for _, row in regime_curves.iterrows()

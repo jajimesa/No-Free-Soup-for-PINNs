@@ -16,6 +16,7 @@ from configuration.experiments import (
     BEST_AVERAGE_VS_BEST_MODEL, BEST_AVERAGE_VS_BEST_MODEL_SUMMARY,
     BEST_AVERAGE_VS_BEST_MODEL_SUMMARY_BY_CONSTRAINT, BEST_AVERAGE_VS_BEST_MODEL_SUMMARY_BY_LINEARITY,
     BEST_AVERAGE_VS_BEST_MODEL_SUMMARY_BY_WIDTH, BEST_AVERAGE_VS_BEST_MODEL_SUMMARY_COMBINED,
+    BEST_AVERAGE_VS_BEST_MODEL_IMPROVEMENTS,
 )
 from pipeline.experiments.experiment_metrics import log10_error_ratio
 
@@ -186,6 +187,24 @@ def value_annotation_fn(soup_grid, ensemble_grid):
         if pd.isna(y):
             return None
         return f"{y:.2f}"
+    return annotate
+
+
+def fine_value_annotation_fn(soup_grid, ensemble_grid):
+    """
+    As `value_annotation_fn`, two decimals, but with as many as it takes for the values below a
+    hundredth of a decade not to read as 0.00.
+    """
+    def annotate(rectangle, row_index, column_index):
+        grid = soup_grid if rectangle == "soup" else ensemble_grid
+        y = grid[row_index][column_index]
+        if pd.isna(y):
+            return None
+        if abs(y) >= 1e-2:
+            return f"{y:.2f}"
+        if abs(y) >= 1e-3:
+            return f"{y:.3f}"
+        return f"{y:.4f}"
     return annotate
 
 
@@ -440,9 +459,8 @@ def render_heatmap_figure(row_labels, column_labels, soup_grid, ensemble_grid, a
 def render_stacked_heatmap_figure(blocks, column_labels, figure_png,
                                    label_column_width, row_height, annotation_fontsize):
     """
-    Stacks several groupings -- each a dict with "row_labels", "soup_grid", "ensemble_grid"
-    and "annotate" (see `mean_std_annotation_fn`) -- into a single figure: one "Best soup" /
-    "Best ensemble" pair of axes per block, one on top of the other with a gap in between, all
+    Stacks several groupings into a single figure: one "Best soup" / "Best ensemble" 
+    pair of axes per block, one on top of the other with a gap in between, all
     sharing one discrete color scale and one colorbar plotted once at the bottom.
     """
     plt.rcParams.update({
@@ -819,6 +837,39 @@ if __name__ == "__main__":
         row_labels, column_labels, soup_grid, ensemble_grid,
         value_annotation_fn(soup_grid, ensemble_grid),
         FIGURE_PNG, LABEL_COLUMN_WIDTH, ROW_HEIGHT, ANNOTATION_FONTSIZE,
+    )
+
+    # Step (5a'): the macro figure restricted to its rows (problem, arch) with at least one best
+    #             soup improving on the best individual model (y < 0); every cell of those rows is
+    #             kept, degradations included, and the cells are persisted to their own CSV.
+    #────────────────────────────────────────────────────────────────────────────────────────────
+
+    improving_rows = []
+    for row_index, soup_grid_row in enumerate(soup_grid):
+        if any(not pd.isna(y) and y < 0 for y in soup_grid_row):
+            improving_rows.append(row_index)
+
+    improving_records = []
+    for row_index in improving_rows:
+        problem, arch = problem_arch_pairs[row_index]
+        for column_index, training_regime in enumerate(training_regimes):
+            y_soup = soup_grid[row_index][column_index]
+            improving_records.append({
+                "problem": problem, "arch": arch, "training_regime": training_regime,
+                "y_soup": y_soup, "y_ensemble": ensemble_grid[row_index][column_index],
+                "soup_improves": bool(y_soup < 0),
+            })
+    improvements_data_csv = fnames.results_data_csv(BEST_AVERAGE_VS_BEST_MODEL_IMPROVEMENTS)
+    pd.DataFrame(improving_records).to_csv(improvements_data_csv, index=False)
+
+    improving_soup_grid = [soup_grid[row_index] for row_index in improving_rows]
+    improving_ensemble_grid = [ensemble_grid[row_index] for row_index in improving_rows]
+    render_heatmap_figure(
+        [row_labels[row_index] for row_index in improving_rows], column_labels,
+        improving_soup_grid, improving_ensemble_grid,
+        fine_value_annotation_fn(improving_soup_grid, improving_ensemble_grid),
+        fnames.results_figure_png(BEST_AVERAGE_VS_BEST_MODEL_IMPROVEMENTS),
+        LABEL_COLUMN_WIDTH, ROW_HEIGHT, ANNOTATION_FONTSIZE,
     )
 
     # Step (5b): the summary figures.

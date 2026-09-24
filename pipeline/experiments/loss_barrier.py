@@ -23,7 +23,7 @@ from utilities.persistence import (
 from configuration import file_names as fnames
 from configuration import regimes
 from configuration.architectures import ARCHITECTURES, PROBLEMS
-from configuration.experiments import LOSS_BARRIER, DEGENERATE_PROBLEMS
+from configuration.experiments import LOSS_BARRIER
 from configuration.hyperparameters import (
     ACTIVATION, INITIALISER,
     NUM_PDE_TRAINING, NUM_BC_TRAINING, NUM_IC_TRAINING, NUM_TEST, SAMPLING_DISTRIBUTION,
@@ -173,23 +173,17 @@ SERIES_LABEL = {"naive": "pre-alignment", "weight": "WM", "activation": "AM"}
 ENVELOPE_COLOR = "#0072b2"
 ENVELOPE_LABEL = "best case (any method)"
 
-# Which re-basin family the three median series are drawn from. The two families sit within
-# ~0.1 orders of each other, so plotting both doubled the figure without adding a readable
-# contrast; sign re-basin is the one that attains the lowest barriers, which is the relevant
-# reading for a figure about whether ANY alignment connects the pair. The best-case envelope
-# below still minimises over both families, so git re-basin is never absent from the claim.
+
 MAIN_FIGURE_FAMILY = regimes.SOUP_REGIME_SIGNREBASIN
 
 LINE_WIDTH = 2.0
-# Weight matching is dashed because in `early`/`late` it lands exactly on the pre-alignment
-# curve (it recovers the identity permutation there); a solid line would simply hide it.
+
 SERIES_LINESTYLE = {"naive": "-", "weight": (0, (5, 2)), "activation": "-"}
 ENVELOPE_LINE_WIDTH = 2.2
 IQR_ALPHA = 0.18
 PCTL_LINESTYLE = ":"
 PCTL_LINEWIDTH = 0.9
-# The 5-95% envelope is the widest element drawn, so it is what fixes the vertical scale.
-# Turning it off keeps the median/IQR reading intact and lets the axes tighten around it.
+
 SHOW_PERCENTILE_BAND = True
 
 PANEL_WIDTH = 2.35                 # inches, per regime panel
@@ -299,9 +293,6 @@ def build_stats(curves, alphas):
     envelope_rows = []
     for training_regime in curves["training_regime"].unique():
         regime_curves = curves[curves["training_regime"] == training_regime].copy()
-        candidates = regime_curves[~regime_curves["problem"].isin(DEGENERATE_PROBLEMS)]
-        if not candidates.empty:
-            regime_curves = candidates.copy()
         regime_curves["peak"] = [
             float(np.max(relative_loss_barrier(row["losses"], row["loss_i"], row["loss_j"])))
             for _, row in regime_curves.iterrows()
@@ -383,7 +374,7 @@ def render_barrier_figure(stats, envelope, lmc_counts, figure_png):
     def render_annotation(ax, training_regime):
         connected, total = lmc_counts.get(training_regime, (0, 0))
         ax.text(
-            0.03, -0.25, f"$B \\leq 0$: {connected}/{total}", transform=ax.get_yaxis_transform(),
+            0.03, -0.3, f"$B \\leq 0$: {connected}/{total}", transform=ax.get_yaxis_transform(),
             fontsize=ANNOTATION_FONTSIZE, color="0.35", ha="left", va="top",
             bbox=dict(boxstyle="square,pad=0.25", facecolor="white", edgecolor="none", alpha=0.7),
         )
@@ -395,6 +386,7 @@ def render_barrier_figure(stats, envelope, lmc_counts, figure_png):
         render_series(ax, series_subset(MAIN_FIGURE_FAMILY, regimes.ACTIVATION_MATCHING, training_regime), "activation")
         render_envelope(ax, training_regime)
         render_annotation(ax, training_regime)
+        ax.set_ylim(bottom=-1.1)   # data units: room under the threshold rule for the count
 
         ax.set_xlim(0.0, 1.0)
         ax.tick_params(labelsize=TICK_LABEL_FONTSIZE)

@@ -91,11 +91,14 @@ def aligned_partner(training_regime, problem_key, arch_key, seed_j):
     return load_state_dict(aligned_path)
 
 
-def track_tag(problem_key, arch_key):
+def track_tag(problem_key, arch_key, training_regime=TRAINING_REGIME, soup_regime=SOUP_REGIME,
+              soup_type=SOUP_TYPE, matching_type=MATCHING_TYPE):
     """
-    Full track of the soup as `training/soup/type/matching/problem/arch`, in typewriter type.
+    Full track of the soup as `training/soup/type/matching/problem/arch`, in typewriter type
+    (the matching level is dropped for the naive soup, which has none).
     """
-    parts = [TRAINING_REGIME, SOUP_REGIME, SOUP_TYPE, MATCHING_TYPE, problem_key, arch_key]
+    parts = [training_regime, soup_regime, soup_type, matching_type, problem_key, arch_key]
+    parts = [part for part in parts if part]
     track = "/".join(parts).replace("_", r"\_")
     return rf"$\mathtt{{{track}}}$"
 
@@ -113,11 +116,13 @@ def component_math(problem, k):
         best_math  = rf"{part}(u_{{\mathrm{{best}}}})"
         soup_math  = rf"{part}(u_{{\mathrm{{soup}}}})"
         error_math = rf"|{part}(u_{{\mathrm{{soup}}}} - u^{{\star}})|"
+        best_error_math = rf"|{part}(u_{{\mathrm{{best}}}} - u^{{\star}})|"
     else:
         best_math  = rf"{name}_{{\mathrm{{best}}}}"
         soup_math  = rf"{name}_{{\mathrm{{soup}}}}"
         error_math = rf"|{name}_{{\mathrm{{soup}}}} - {name}^{{\star}}|"
-    return best_math, soup_math, error_math
+        best_error_math = rf"|{name}_{{\mathrm{{best}}}} - {name}^{{\star}}|"
+    return best_math, soup_math, error_math, best_error_math
 
 
 def title_above(ax, parts):
@@ -151,7 +156,13 @@ def heatmap(ax, x_vals, t_vals, U, cmap, labels, show_xlabel=True, show_ylabel=T
     return im
 
 
-def render_figure(problem, u_best, u_soup, u_ref, X_ref, title, figure_png):
+def render_figure(problem, u_best, u_soup, u_ref, X_ref, title, figure_png, pool_size=2,
+                  field_cmap=FIELD_CMAP, error_cmap=ERROR_CMAP, right=RIGHT, gain=False):
+    """
+    Best ingredient, soup and a third panel: the soup's absolute error against the reference
+    or, with `gain=True`, the pointwise gain |u_best - u*| - |u_soup - u*| on a symmetric
+    scale (positive where the soup is closer to the reference than the best ingredient).
+    """
 
     x_vals = np.unique(X_ref[:, 0])
     t_vals = np.unique(X_ref[:, 1])
@@ -169,11 +180,11 @@ def render_figure(problem, u_best, u_soup, u_ref, X_ref, title, figure_png):
     grid = fig.add_gridspec(
         n, 4, width_ratios=width_ratios, wspace=wspace, hspace=ROW_GAP / PANEL_HEIGHT,
         top=1 - TOP_MARGIN / figure_height, bottom=BOTTOM_MARGIN / figure_height,
-        left=LEFT, right=RIGHT,
+        left=LEFT, right=right,
     )
 
     for k in range(n):
-        best_math, soup_math, error_math = component_math(problem, k)
+        best_math, soup_math, error_math, best_error_math = component_math(problem, k)
         U_best  = u_best[:, k].reshape(nt_pts, nx_pts)
         U_soup  = u_soup[:, k].reshape(nt_pts, nx_pts)
         U_ref   = u_ref[:, k].reshape(nt_pts, nx_pts)
@@ -185,15 +196,22 @@ def render_figure(problem, u_best, u_soup, u_ref, X_ref, title, figure_png):
 
         vmin = min(float(U_best.min()), float(U_soup.min()))
         vmax = max(float(U_best.max()), float(U_soup.max()))
-        heatmap(ax_best, x_vals, t_vals, U_best, FIELD_CMAP, labels, vmin=vmin, vmax=vmax)
-        im_field = heatmap(ax_soup, x_vals, t_vals, U_soup, FIELD_CMAP, labels,
+        heatmap(ax_best, x_vals, t_vals, U_best, field_cmap, labels, vmin=vmin, vmax=vmax)
+        im_field = heatmap(ax_soup, x_vals, t_vals, U_soup, field_cmap, labels,
                            show_xlabel=False, show_ylabel=False, vmin=vmin, vmax=vmax)
-        im_error = heatmap(ax_error, x_vals, t_vals, abs_err, ERROR_CMAP, labels,
-                           show_xlabel=False, show_ylabel=False)
+        if gain:
+            gain_map = np.abs(U_best - U_ref) - abs_err
+            half_range = float(np.abs(gain_map).max()) or 1.0
+            im_error = heatmap(ax_error, x_vals, t_vals, gain_map, error_cmap, labels,
+                               show_xlabel=False, show_ylabel=False, vmin=-half_range, vmax=half_range)
+        else:
+            im_error = heatmap(ax_error, x_vals, t_vals, abs_err, error_cmap, labels,
+                               show_xlabel=False, show_ylabel=False)
 
         title_above(ax_best, [(f"${best_math}$", True)])
-        title_above(ax_soup, [(f"${soup_math}$", True), ("  (", False), ("$k=2$", True), (")", False)])
-        title_above(ax_error, [(f"${error_math}$", True)])
+        title_above(ax_soup, [(f"${soup_math}$", True), ("  (", False), (f"$k={pool_size}$", True), (")", False)])
+        third_math = f"{best_error_math} - {error_math}" if gain else error_math
+        title_above(ax_error, [(f"${third_math}$", True)])
 
         fig.colorbar(im_field, cax=ax_soup.inset_axes([1 + PANEL_GAP, 0.0, CBAR_WIDTH, 1.0]))
         fig.colorbar(im_error, cax=ax_error.inset_axes([1 + PANEL_GAP, 0.0, CBAR_WIDTH, 1.0]))
@@ -206,6 +224,36 @@ def render_figure(problem, u_best, u_soup, u_ref, X_ref, title, figure_png):
     plt.close(fig)
 
 
+def apply_style():
+    plt.rcParams.update({
+        "font.size": BASE_FONTSIZE,
+        "axes.linewidth": AXES_LINEWIDTH,
+        "xtick.major.width": AXES_LINEWIDTH,
+        "ytick.major.width": AXES_LINEWIDTH,
+        "xtick.major.size": TICK_LENGTH,
+        "ytick.major.size": TICK_LENGTH,
+    })
+
+
+def build_problem(problem_key):
+    """
+    Instantiates the Cauchy problem exactly as the training pipeline did.
+    """
+    is_hc = issubclass(PROBLEMS[problem_key], CauchyProblemHC)
+    problem = PROBLEMS[problem_key](
+        num_domain=NUM_PDE_TRAINING,
+        num_boundary=0 if is_hc else NUM_BC_TRAINING,
+        num_initial=0 if is_hc else NUM_IC_TRAINING,
+        num_test=NUM_TEST,
+        train_distribution=SAMPLING_DISTRIBUTION,
+    )
+    return problem, is_hc
+
+
+def figure_stem(problem_key, is_hc):
+    return f"{'hc' if is_hc else 'sc'}_{problem_key[:-3] if is_hc else problem_key}"
+
+
 if __name__ == "__main__":
 
     # For every problem at its reference architecture:
@@ -215,14 +263,7 @@ if __name__ == "__main__":
     #   - predict both on the reference grid and draw the three panels.
     # ──────────────────────────────────────────────────────────────────────────────────
 
-    plt.rcParams.update({
-        "font.size": BASE_FONTSIZE,
-        "axes.linewidth": AXES_LINEWIDTH,
-        "xtick.major.width": AXES_LINEWIDTH,
-        "ytick.major.width": AXES_LINEWIDTH,
-        "xtick.major.size": TICK_LENGTH,
-        "ytick.major.size": TICK_LENGTH,
-    })
+    apply_style()
 
     for problem_key, arch_key in problem_arch_pairs:
 
