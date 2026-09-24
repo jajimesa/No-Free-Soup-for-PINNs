@@ -29,5 +29,6 @@ SCORE_FIDELITY = "score_fidelity"
 SCORE_FIDELITY_SUMMARY = "score_fidelity_summary"
 SOUP_BY_METHOD = "soup_by_method"
 SOUP_BY_METHOD_SUMMARY = "soup_by_method_summary"
+ORACLE_RANKING = "oracle_ranking"
 
 QUALITY = "quality"

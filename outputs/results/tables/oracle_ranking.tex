@@ -1,0 +1,23 @@
+\begin{table}
+\centering
+\footnotesize
+\begin{tabular}{llcccccc}
+\toprule
+ & & \multicolumn{3}{c}{Best soup} & \multicolumn{3}{c}{Greedy runs} \\
+\cmidrule(lr){3-5}\cmidrule(lr){6-8}
+Subset & Ranking & $y<0$ & Mean $y$ & Greedy & $k\geq2$ & $k\geq3$ & Max.\ $k$ \\
+\midrule
+All & score & 15/108 & $-0.015$ & 0/108 & 10/540 & 0/540 & 2 \\
+ & oracle & 11/108 & $-0.006$ & 7/108 & 41/540 & 8/540 & 4 \\
+\midrule
+\multicolumn{8}{l}{\emph{By tr. regime}} \\
+\texttt{independent} & score & 0/36 & $0.000$ & 0/36 & 0/180 & 0/180 & 1 \\
+ & oracle & 0/36 & $0.000$ & 0/36 & 0/180 & 0/180 & 1 \\
+\texttt{early} & score & 6/36 & $-0.015$ & 0/36 & 5/180 & 0/180 & 2 \\
+ & oracle & 4/36 & $-0.007$ & 2/36 & 12/180 & 5/180 & 4 \\
+\texttt{late} & score & 9/36 & $-0.029$ & 0/36 & 5/180 & 0/180 & 2 \\
+ & oracle & 7/36 & $-0.011$ & 5/36 & 29/180 & 3/180 & 3 \\
+\bottomrule
+\end{tabular}
+\label{tab:oracle_ranking}
+\end{table}

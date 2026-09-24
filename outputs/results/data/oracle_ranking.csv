@@ -1,0 +1,9 @@
+subset,criterion,n_configurations,n_improved,y_median,y_mean,n_best_greedy,n_greedy_runs,n_runs_keep_2,n_runs_keep_3,max_accepted
+all,score,108,15,0.0,-0.014835140056850764,0,540,10,0,2
+all,l2,108,11,0.0,-0.005814085072650624,7,540,41,8,4
+independent,score,36,0,0.0,0.0,0,180,0,0,1
+independent,l2,36,0,0.0,0.0,0,180,0,0,1
+early,score,36,6,0.0,-0.015207842189150809,0,180,5,0,2
+early,l2,36,4,0.0,-0.00670738130487233,2,180,12,5,4
+late,score,36,9,0.0,-0.029297577981401486,0,180,5,0,2
+late,l2,36,7,0.0,-0.010734873913079538,5,180,29,3,3
