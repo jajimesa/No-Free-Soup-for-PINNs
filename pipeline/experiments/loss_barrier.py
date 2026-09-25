@@ -319,10 +319,10 @@ def build_stats(curves, alphas):
     )["barrier_frankle"].min().reset_index()
     lmc_counts = {}
     for training_regime, group in best_per_configuration.groupby("training_regime"):
-        lmc_counts[training_regime] = (int((group["barrier_frankle"] <= 0).sum()), len(group))
+        lmc_counts[training_regime] = (int((group["barrier_frankle"] <= 0).sum()), len(group))  # B >= 0; "<=" only absorbs round-off
 
     for training_regime, (connected, total) in lmc_counts.items():
-        print(f"[LOSS_BARRIER] {training_regime}: {connected}/{total} configurations with barrier <= 0")
+        print(f"[LOSS_BARRIER] {training_regime}: {connected}/{total} configurations with barrier = 0")
 
     return stats, envelope, lmc_counts
 
@@ -374,7 +374,7 @@ def render_barrier_figure(stats, envelope, lmc_counts, figure_png):
     def render_annotation(ax, training_regime):
         connected, total = lmc_counts.get(training_regime, (0, 0))
         ax.text(
-            0.03, -0.3, f"$B \\leq 0$: {connected}/{total}", transform=ax.get_yaxis_transform(),
+            0.03, -0.3, f"$B = 0$: {connected}/{total}", transform=ax.get_yaxis_transform(),
             fontsize=ANNOTATION_FONTSIZE, color="0.35", ha="left", va="top",
             bbox=dict(boxstyle="square,pad=0.25", facecolor="white", edgecolor="none", alpha=0.7),
         )

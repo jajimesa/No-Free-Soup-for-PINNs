@@ -7,7 +7,7 @@ import matplotlib
 matplotlib.use("Agg")
 import matplotlib.pyplot as plt
 from matplotlib.offsetbox import AnchoredOffsetbox, HPacker, TextArea
-from matplotlib.ticker import MaxNLocator
+from matplotlib.ticker import MaxNLocator, ScalarFormatter
 from matplotlib.transforms import offset_copy
 import numpy as np
 import libraries.deepxde as dde
@@ -60,6 +60,7 @@ TOP_MARGIN = 1.3                   # inches reserved above the panels, for title
 BOTTOM_MARGIN = 0.80               # inches reserved below, for ticks and the x label
 LEFT, RIGHT = 0.072, 0.918         # figure fractions, set by the widest labels (burgers left, heat_hc right)
 TICK_BINS = 4                      # MaxNLocator bins per axis
+CBAR_SCALE_GAP = 0.06             # gap below a colorbar for its power-of-ten factor, in panel heights
 
 BASE_FONTSIZE = 10 * FONT_SCALE
 MATH_FONTSIZE = BASE_FONTSIZE * MATH_SCALE
@@ -142,6 +143,40 @@ def title_above(ax, parts):
     ))
 
 
+class FixedOrderFormatter(ScalarFormatter):
+    """
+    Colorbar ticks divided by a fixed power of ten, with matplotlib's own offset text hidden
+    (it sits on top of the colorbar, against the frame and the panel title).
+    """
+
+    def __init__(self, order):
+        super().__init__(useMathText=True)
+        self.order = order
+
+    def _set_order_of_magnitude(self):
+        self.orderOfMagnitude = self.order
+
+    def get_offset(self):
+        return ""
+
+
+def add_colorbar(fig, im, cax):
+    """
+    Colorbar whose power-of-ten factor, when matplotlib would use one, is written below the
+    bar instead of above it.
+    """
+    colorbar = fig.colorbar(im, cax=cax)
+    peak = max(abs(v) for v in im.get_clim())
+    if peak > 0:
+        order = int(np.floor(np.log10(peak)))
+        low, high = plt.rcParams["axes.formatter.limits"]
+        if order <= low or order >= high:
+            cax.yaxis.set_major_formatter(FixedOrderFormatter(order))
+            cax.text(0.0, -CBAR_SCALE_GAP, rf"$\times 10^{{{order}}}$", transform=cax.transAxes,
+                     ha="left", va="top", fontsize=BASE_FONTSIZE)
+    return colorbar
+
+
 def heatmap(ax, x_vals, t_vals, U, cmap, labels, show_xlabel=True, show_ylabel=True, **pcolor_kwargs):
 
     im = ax.pcolormesh(x_vals, t_vals, U, cmap=cmap, shading="auto", **pcolor_kwargs)
@@ -213,8 +248,8 @@ def render_figure(problem, u_best, u_soup, u_ref, X_ref, title, figure_png, pool
         third_math = f"{best_error_math} - {error_math}" if gain else error_math
         title_above(ax_error, [(f"${third_math}$", True)])
 
-        fig.colorbar(im_field, cax=ax_soup.inset_axes([1 + PANEL_GAP, 0.0, CBAR_WIDTH, 1.0]))
-        fig.colorbar(im_error, cax=ax_error.inset_axes([1 + PANEL_GAP, 0.0, CBAR_WIDTH, 1.0]))
+        add_colorbar(fig, im_field, ax_soup.inset_axes([1 + PANEL_GAP, 0.0, CBAR_WIDTH, 1.0]))
+        add_colorbar(fig, im_error, ax_error.inset_axes([1 + PANEL_GAP, 0.0, CBAR_WIDTH, 1.0]))
 
     if title:
         fig.text(0.995, 0.995, title, ha="right", va="top", fontsize=TAG_FONTSIZE, color="dimgray")

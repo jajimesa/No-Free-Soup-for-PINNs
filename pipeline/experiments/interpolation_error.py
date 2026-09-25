@@ -256,9 +256,9 @@ if __name__ == "__main__":
     )["error_barrier"].min().reset_index()
     lmc_counts = {}
     for training_regime, group in best_per_configuration.groupby("training_regime"):
-        lmc_counts[training_regime] = (int((group["error_barrier"] <= 0).sum()), len(group))
+        lmc_counts[training_regime] = (int((group["error_barrier"] <= 0).sum()), len(group))  # B' >= 0; "<=" only absorbs round-off
         connected, total = lmc_counts[training_regime]
-        print(f"[INTERPOLATION_ERROR] {training_regime}: {connected}/{total} configurations with B' <= 0")
+        print(f"[INTERPOLATION_ERROR] {training_regime}: {connected}/{total} configurations with B' = 0")
 
     naive_rows = curves[curves["soup_regime"] == regimes.SOUP_REGIME_NAIVE]
     trivial_reference = {}
@@ -319,7 +319,7 @@ if __name__ == "__main__":
     LEGEND_FONTSIZE = 9
     TRIVIAL_LABEL_FONTSIZE = 7
 
-    ANNOTATION_Y = -0.25               # data units: where the B' <= 0 count sits, under the threshold rule
+    ANNOTATION_Y = -0.25               # data units: where the B' = 0 count sits, under the threshold rule
     Y_AXIS_BOTTOM = -0.62              # data units: the gap kept under the threshold rule, for that count
 
     FIGURE_DPI = 300
@@ -363,7 +363,7 @@ if __name__ == "__main__":
     def render_annotation(ax, training_regime):
         connected, total = lmc_counts.get(training_regime, (0, 0))
         ax.text(
-            0.03, ANNOTATION_Y, f"$B' \\leq 0$: {connected}/{total}", transform=ax.get_yaxis_transform(),
+            0.03, ANNOTATION_Y, f"$B' = 0$: {connected}/{total}", transform=ax.get_yaxis_transform(),
             fontsize=ANNOTATION_FONTSIZE, color="0.35", ha="left", va="top",
             bbox=dict(boxstyle="square,pad=0.25", facecolor="white", edgecolor="none", alpha=0.7),
         )

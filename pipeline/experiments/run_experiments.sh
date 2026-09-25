@@ -9,7 +9,7 @@ export DDE_BACKEND="pytorch"
 
 PY="${PYTHON:-python}"
 
-ALL_SCRIPTS=(best_average_vs_best_model best_average_vs_best_model_per_k greedy_survival_curves loss_barrier interpolation_error soup_vs_barrier loss_term_decomposition selection_noise nonlinear_distortion soup_ensemble_tradeoff barrier_by_width alignment_identity soup_examples score_fidelity generate_score_fidelity_table generate_quality_table generate_alignment_identity_table soup_by_method generate_soup_by_method_table generate_oracle_ranking_table)
+ALL_SCRIPTS=(best_average_vs_best_model best_average_vs_best_model_per_k greedy_survival_curves loss_barrier interpolation_error soup_vs_barrier loss_term_decomposition selection_noise nonlinear_distortion soup_ensemble_tradeoff barrier_by_width alignment_identity soup_examples soup_improvements score_fidelity generate_score_fidelity_table generate_quality_table generate_alignment_identity_table soup_by_method generate_soup_by_method_table generate_oracle_ranking_table)
 
 SCRIPTS_CSV=""
 
@@ -17,13 +17,14 @@ usage() {
     cat <<'USAGE'
 Usage: run_experiments.sh [--script S[,S...]]
 
-  --script   best_average_vs_best_model,             (default: all twenty)
+  --script   best_average_vs_best_model,             (default: all twenty-one)
              best_average_vs_best_model_per_k,
              greedy_survival_curves, loss_barrier,
              interpolation_error, soup_vs_barrier,
              loss_term_decomposition, selection_noise,
              nonlinear_distortion, soup_ensemble_tradeoff,
              barrier_by_width, alignment_identity,
+             soup_examples, soup_improvements,
              score_fidelity,
              generate_score_fidelity_table,
              generate_quality_table,
