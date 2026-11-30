@@ -8,7 +8,15 @@ $$
 \mathcal{L}(\theta) = \lambda_f \mathcal{L}_f(\theta) + \lambda_b \mathcal{L}_b(\theta) + \lambda_0 \mathcal{L}_0(\theta)
 $$
 
-with $\mathcal{L}_f$, $\mathcal{L}_b$, $\mathcal{L}_0$ the mean squared residuals of the PDE, the boundary conditions and the initial condition. The *hard-constrained* (HC) variant instead bakes the boundary/initial data into the network's output via an ansatz $u_\theta(t,x) = G(t,x) + A(t,x)\,N_\theta(t,x)$, so the conditions hold for every $\theta$ and the loss collapses to $\mathcal{L} \equiv \mathcal{L}_f$. Both forms are implemented for every PDE in this project (the `_hc` suffix on a problem key selects the hard-constrained one).
+with $\mathcal{L}_f$, $\mathcal{L}_b$, $\mathcal{L}_0$ the mean squared residuals of the PDE, the boundary conditions and the initial condition. The *hard-constrained* (HC) variant instead bakes the boundary/initial data into the network's output via an ansatz:
+
+$$u_\theta(t,x) = G(t,x) + A(t,x) N_\theta(t,x)$$
+
+so the conditions hold for every $\theta$ and the loss collapses to:
+
+$$\mathcal{L} \equiv \mathcal{L}_f$$
+
+Both forms are implemented for every PDE in this project (the `_hc` suffix on a problem key selects the hard-constrained one). Both forms are implemented for every PDE in this project (the `_hc` suffix on a problem key selects the hard-constrained one).
 
 Given a pool of $k$ PINNs sharing an architecture and differing only in their trained weights $\{\theta_i\}_{i=1}^{k}$ (an **ingredient** is one such trained checkpoint), there are two ways to collapse the pool into a single predictor. A **model soup** averages in parameter space:
 
