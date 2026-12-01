@@ -411,10 +411,11 @@ if __name__ == "__main__":
         bottom=bottom_margin / figure_height,
     )
 
-    for ax, training_regime in zip(axes, training_regimes):
+    for column, (ax, training_regime) in enumerate(zip(axes, training_regimes)):
         render_panel(ax, main_curves, (training_regime,))
         ax.set_title(regime_labels[training_regime], **TITLE_KWARGS)
-        ax.set_xlabel(X_LABEL, fontsize=TICK_LABEL_FONTSIZE)
+        if column == 1:
+            ax.set_xlabel(X_LABEL, fontsize=TICK_LABEL_FONTSIZE)
 
     axes[0].set_ylabel(Y_DISTORTION_LABEL, fontsize=TICK_LABEL_FONTSIZE)
 
@@ -447,7 +448,7 @@ if __name__ == "__main__":
             render_panel(ax, appendix_curves, (training_regime, soup_regime, matching_type))
             if row_index == 0:
                 ax.set_title(regime_labels[training_regime], **TITLE_KWARGS)
-            if row_index == len(METHODS) - 1:
+            if row_index == len(METHODS) - 1 and column == 1:
                 ax.set_xlabel(X_LABEL, fontsize=TICK_LABEL_FONTSIZE)
 
         axes[row_index, 0].set_ylabel(Y_DISTORTION_LABEL, fontsize=TICK_LABEL_FONTSIZE)
@@ -501,7 +502,8 @@ if __name__ == "__main__":
         render_panel(ax, share_curves, (training_regime,), linestyles=SHARE_LINESTYLE,
                      order=tuple(reversed(linearity_order)))
         ax.set_ylim(0.0, share_top)
-        ax.set_xlabel(X_LABEL, fontsize=TICK_LABEL_FONTSIZE)
+        if column == 1:
+            ax.set_xlabel(X_LABEL, fontsize=TICK_LABEL_FONTSIZE)
 
     axes[0, 0].set_ylabel(Y_DISTORTION_LABEL, fontsize=TICK_LABEL_FONTSIZE)
     axes[1, 0].set_ylabel(Y_SHARE_LABEL, fontsize=TICK_LABEL_FONTSIZE)
